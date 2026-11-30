@@ -1,0 +1,22 @@
+ * Serving Flask app 'catalog_primary'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+Press CTRL+C to quit
+127.0.0.1 - - [30/Nov/2026 21:21:14] "GET /health HTTP/1.1" 200 -
+[PRIMARY] Updated to version 2, mode=sync
+[PRIMARY] Replica ACK: version 2
+127.0.0.1 - - [30/Nov/2026 21:21:15] "PUT /products/1 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 21:21:15] "GET /products/1 HTTP/1.1" 200 -
+ * Serving Flask app 'catalog_primary'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+Press CTRL+C to quit
+127.0.0.1 - - [30/Nov/2026 21:21:17] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 21:21:17] "GET /products/1 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 21:21:17] "POST /admin/delay HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 21:21:18] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 21:21:18] "POST /admin/delay HTTP/1.1" 200 -
+[PRIMARY] Updated to version 3, mode=async
+127.0.0.1 - - [30/Nov/2026 21:21:18] "PUT /products/1 HTTP/1.1" 200 -

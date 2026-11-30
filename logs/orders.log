@@ -1,0 +1,22 @@
+ * Serving Flask app 'orders'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5003
+Press CTRL+C to quit
+127.0.0.1 - - [30/Nov/2026 21:21:15] "GET /health HTTP/1.1" 200 -
+[ORDER] Created order 101 from primary: price=450000, version=2
+127.0.0.1 - - [30/Nov/2026 21:21:15] "POST /orders HTTP/1.1" 201 -
+[ORDER] primary request failed: HTTPConnectionPool(host='127.0.0.1', port=5001): Max retries exceeded with url: /products/1 (Caused by ConnectTimeoutError(<HTTPConnection(host='127.0.0.1', port=5001) at 0x24e1bd2d950>, 'Connection to 127.0.0.1 timed out. (connect timeout=1)'))
+[ORDER] Falling back to replica
+[ORDER] Created order 102 from replica: price=450000, version=2
+127.0.0.1 - - [30/Nov/2026 21:21:16] "POST /orders HTTP/1.1" 201 -
+[ORDER] Created order 103 from primary: price=450000, version=2
+127.0.0.1 - - [30/Nov/2026 21:21:17] "POST /orders HTTP/1.1" 201 -
+[ORDER] primary request failed: HTTPConnectionPool(host='127.0.0.1', port=5001): Read timed out. (read timeout=1)
+[ORDER] Falling back to replica
+[ORDER] Created order 104 from replica: price=450000, version=2
+127.0.0.1 - - [30/Nov/2026 21:21:18] "POST /orders HTTP/1.1" 201 -
+[ORDER] primary request failed: HTTPConnectionPool(host='127.0.0.1', port=5001): Max retries exceeded with url: /products/1 (Caused by ConnectTimeoutError(<HTTPConnection(host='127.0.0.1', port=5001) at 0x24e1bd3d590>, 'Connection to 127.0.0.1 timed out. (connect timeout=1)'))
+[ORDER] Falling back to replica
+[ORDER] Created order 105 from replica: price=450000, version=2
+127.0.0.1 - - [30/Nov/2026 21:21:19] "POST /orders HTTP/1.1" 201 -

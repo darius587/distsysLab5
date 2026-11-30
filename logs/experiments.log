@@ -1,0 +1,10 @@
+Setup: {"mode": "sync", "product": {"id": 1, "name": "Laptop", "price": 450000, "stock": 10, "version": 2}, "status": "SUCCESS"}
+1 Normal operation: {"catalog_source": "primary", "catalog_version": 2, "order_id": 101, "product_id": 1, "product_name": "Laptop", "quantity": 1, "total_price": 450000, "unit_price": 450000} elapsed=0.063s
+2 Primary stopped: {"catalog_source": "replica", "catalog_version": 2, "order_id": 102, "product_id": 1, "product_name": "Laptop", "quantity": 1, "total_price": 450000, "unit_price": 450000} elapsed=1.017s
+3 Recovery: {"catalog_source": "primary", "catalog_version": 2, "order_id": 103, "product_id": 1, "product_name": "Laptop", "quantity": 1, "total_price": 450000, "unit_price": 450000} elapsed=0.007s
+Slow primary configured: {"seconds": 3}
+4 Slow primary: {"catalog_source": "replica", "catalog_version": 2, "order_id": 104, "product_id": 1, "product_name": "Laptop", "quantity": 1, "total_price": 450000, "unit_price": 450000} elapsed=1.026s
+Primary still running: {"service": "primary", "status": "ok"}
+Async update (5s delay): {"mode": "async", "product": {"id": 1, "name": "Laptop", "price": 400000, "stock": 10, "version": 3}, "status": "SUCCESS"}
+5 Stale replica: {"catalog_source": "replica", "catalog_version": 2, "order_id": 105, "product_id": 1, "product_name": "Laptop", "quantity": 1, "total_price": 450000, "unit_price": 450000} elapsed=1.028s
+All five experiments passed.

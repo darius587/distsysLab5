@@ -1,0 +1,73 @@
+
+=== experiments ===
+Setup: {"mode": "sync", "product": {"id": 1, "name": "Laptop", "price": 450000, "stock": 10, "version": 2}, "status": "SUCCESS"}
+1 Normal operation: {"catalog_source": "primary", "catalog_version": 2, "order_id": 101, "product_id": 1, "product_name": "Laptop", "quantity": 1, "total_price": 450000, "unit_price": 450000} elapsed=0.063s
+2 Primary stopped: {"catalog_source": "replica", "catalog_version": 2, "order_id": 102, "product_id": 1, "product_name": "Laptop", "quantity": 1, "total_price": 450000, "unit_price": 450000} elapsed=1.017s
+3 Recovery: {"catalog_source": "primary", "catalog_version": 2, "order_id": 103, "product_id": 1, "product_name": "Laptop", "quantity": 1, "total_price": 450000, "unit_price": 450000} elapsed=0.007s
+Slow primary configured: {"seconds": 3}
+4 Slow primary: {"catalog_source": "replica", "catalog_version": 2, "order_id": 104, "product_id": 1, "product_name": "Laptop", "quantity": 1, "total_price": 450000, "unit_price": 450000} elapsed=1.026s
+Primary still running: {"service": "primary", "status": "ok"}
+Async update (5s delay): {"mode": "async", "product": {"id": 1, "name": "Laptop", "price": 400000, "stock": 10, "version": 3}, "status": "SUCCESS"}
+5 Stale replica: {"catalog_source": "replica", "catalog_version": 2, "order_id": 105, "product_id": 1, "product_name": "Laptop", "quantity": 1, "total_price": 450000, "unit_price": 450000} elapsed=1.028s
+All five experiments passed.
+
+=== catalog_primary ===
+ * Serving Flask app 'catalog_primary'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+Press CTRL+C to quit
+127.0.0.1 - - [30/Nov/2026 21:21:14] "GET /health HTTP/1.1" 200 -
+[PRIMARY] Updated to version 2, mode=sync
+[PRIMARY] Replica ACK: version 2
+127.0.0.1 - - [30/Nov/2026 21:21:15] "PUT /products/1 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 21:21:15] "GET /products/1 HTTP/1.1" 200 -
+ * Serving Flask app 'catalog_primary'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5001
+Press CTRL+C to quit
+127.0.0.1 - - [30/Nov/2026 21:21:17] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 21:21:17] "GET /products/1 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 21:21:17] "POST /admin/delay HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 21:21:18] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 21:21:18] "POST /admin/delay HTTP/1.1" 200 -
+[PRIMARY] Updated to version 3, mode=async
+127.0.0.1 - - [30/Nov/2026 21:21:18] "PUT /products/1 HTTP/1.1" 200 -
+
+=== catalog_replica ===
+ * Serving Flask app 'catalog_replica'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5002
+Press CTRL+C to quit
+127.0.0.1 - - [30/Nov/2026 21:21:13] "GET /health HTTP/1.1" 200 -
+[REPLICA] Applied version 2, price=450000, stock=10
+127.0.0.1 - - [30/Nov/2026 21:21:15] "PUT /replicate HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 21:21:16] "GET /products/1 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 21:21:18] "GET /products/1 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 21:21:19] "GET /products/1 HTTP/1.1" 200 -
+
+=== orders ===
+ * Serving Flask app 'orders'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5003
+Press CTRL+C to quit
+127.0.0.1 - - [30/Nov/2026 21:21:15] "GET /health HTTP/1.1" 200 -
+[ORDER] Created order 101 from primary: price=450000, version=2
+127.0.0.1 - - [30/Nov/2026 21:21:15] "POST /orders HTTP/1.1" 201 -
+[ORDER] primary request failed: HTTPConnectionPool(host='127.0.0.1', port=5001): Max retries exceeded with url: /products/1 (Caused by ConnectTimeoutError(<HTTPConnection(host='127.0.0.1', port=5001) at 0x24e1bd2d950>, 'Connection to 127.0.0.1 timed out. (connect timeout=1)'))
+[ORDER] Falling back to replica
+[ORDER] Created order 102 from replica: price=450000, version=2
+127.0.0.1 - - [30/Nov/2026 21:21:16] "POST /orders HTTP/1.1" 201 -
+[ORDER] Created order 103 from primary: price=450000, version=2
+127.0.0.1 - - [30/Nov/2026 21:21:17] "POST /orders HTTP/1.1" 201 -
+[ORDER] primary request failed: HTTPConnectionPool(host='127.0.0.1', port=5001): Read timed out. (read timeout=1)
+[ORDER] Falling back to replica
+[ORDER] Created order 104 from replica: price=450000, version=2
+127.0.0.1 - - [30/Nov/2026 21:21:18] "POST /orders HTTP/1.1" 201 -
+[ORDER] primary request failed: HTTPConnectionPool(host='127.0.0.1', port=5001): Max retries exceeded with url: /products/1 (Caused by ConnectTimeoutError(<HTTPConnection(host='127.0.0.1', port=5001) at 0x24e1bd3d590>, 'Connection to 127.0.0.1 timed out. (connect timeout=1)'))
+[ORDER] Falling back to replica
+[ORDER] Created order 105 from replica: price=450000, version=2
+127.0.0.1 - - [30/Nov/2026 21:21:19] "POST /orders HTTP/1.1" 201 -
